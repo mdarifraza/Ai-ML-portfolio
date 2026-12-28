@@ -1,7 +1,6 @@
 type VercelRequest = { method?: string; query: Record<string, string | string[] | undefined>; body: unknown; headers: Record<string, string | string[] | undefined> };
 type VercelResponse = { status: (code: number) => VercelResponse; json: (body: unknown) => VercelResponse; setHeader: (name: string, value: string) => void };
-import {fetchGitHubSnapshot, getClientKey, isRateLimited, setSecurityHeaders} from './_lib';
-
+import {fetchGitHubSnapshot, getClientKey, isRateLimited, setSecurityHeaders} from './_lib.js';
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   setSecurityHeaders(res);
   if (req.method !== 'GET') {
