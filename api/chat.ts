@@ -12,7 +12,7 @@ import {
   setSecurityHeaders,
   SYSTEM_PROMPT,
   DEFAULT_GROQ_MODEL,
-} from './_lib';
+} from './_lib.js';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   setSecurityHeaders(res);
